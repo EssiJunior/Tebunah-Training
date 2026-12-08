@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dark mode follows the .dark class on <html>, set before paint by the script in
+   app/layout.tsx and switched by the ThemeToggle. Light is the base theme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   /* TYPO SCALE */
   --h1-size: clamp(2.317rem, calc(1.83rem + 2.437vw), 3.962rem);
@@ -49,6 +53,7 @@
 }
 
 @theme {
+  /* Dark theme (dark: variant) */
   --color-bg: #00193a;
   --color-surface: #02213c;
   --color-surface2: #082742;
@@ -56,6 +61,19 @@
   --color-accent: #ffd250;
   --color-ink: #f0ede6;
   --color-line: rgba(255, 255, 255, 0.06);
+
+  /* Light theme: the opposite of each color above, kept in the same navy hue.
+     Used as base classes, e.g. "bg-bg-light dark:bg-bg". */
+  --color-bg-light: #f4f7fb;
+  --color-surface-light: #ffffff;
+  --color-surface2-light: #edf2f8;
+  --color-surface3-light: #e1e9f2;
+  /* The yellow accent is unreadable as text on a light background, so text uses
+     this darker gold in light mode. bg-accent stays yellow in both themes. */
+  --color-accent-light: #8a6500;
+  --color-ink-light: #00193a;
+  --color-line-light: rgba(0, 25, 58, 0.08);
+
   --color-orange: #ff6b35;
   --color-blue-ice: #4facfe;
 
@@ -141,8 +159,8 @@ html {
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-ink);
+  background-color: var(--color-bg-light);
+  color: var(--color-ink-light);
   font-family: var(--font-domine);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -150,6 +168,11 @@ body {
   font-weight: var(--body-weight);
   line-height: var(--body-line-height);
   letter-spacing: var(--body-letter-spacing);
+
+  @variant dark {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
 }
 
 h1,
@@ -212,8 +235,30 @@ h6 {
   width: 3px;
 }
 
+/* The theme can't be targeted on a scrollbar pseudo-element directly
+   (@variant dark compiles to an invalid selector there), so the color is set on
+   <html> and read through a variable, which pseudo-elements inherit. */
+:root {
+  --scrollbar-track: var(--color-bg-light);
+  /* Page background as an RGB triplet, for inline gradients that fade into the
+     page: rgb(var(--fade-rgb) / 0.45). Light = bg-light, dark = bg. */
+  --fade-rgb: 244 247 251;
+  /* Text-side color as an RGB triplet (navy in light, white in dark), for inline
+     strokes and tints: rgb(var(--contrast-rgb) / 0.08). */
+  --contrast-rgb: 0 25 58;
+  /* Accent for lines and text drawn over the page (charts, rings). */
+  --accent-fg: var(--color-accent-light);
+
+  @variant dark {
+    --accent-fg: var(--color-accent);
+    --scrollbar-track: var(--color-bg);
+    --fade-rgb: 0 25 58;
+    --contrast-rgb: 255 255 255;
+  }
+}
+
 ::-webkit-scrollbar-track {
-  background: var(--color-bg);
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -246,7 +291,7 @@ a {
   position: fixed;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(255, 210, 45, 0.45);
+  border: 1px solid rgba(138, 101, 0, 0.45);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
@@ -255,6 +300,10 @@ a {
     width 0.3s ease,
     height 0.3s ease,
     border-color 0.3s ease;
+
+  @variant dark {
+    border-color: rgba(255, 210, 45, 0.45);
+  }
 }
 
 .cursor-dot.hovering {
@@ -270,7 +319,11 @@ a {
 .cursor-ring.hovering {
   width: 56px;
   height: 56px;
-  border-color: var(--color-accent);
+  border-color: var(--color-accent-light);
+
+  @variant dark {
+    border-color: var(--color-accent);
+  }
 }
 
 /* ── Scroll progress bar ──────────────────────────── */
@@ -282,6 +335,15 @@ a {
   background: var(--color-accent);
   z-index: 9997;
   transform-origin: left;
+}
+
+/* ── Theme switch ─────────────────────────────────
+   ThemeToggle reveals the new theme with a growing circle through the View
+   Transitions API. Turn off the default crossfade so only the circle animates. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ── Marquee ──────────────────────────────────────── */
