@@ -15,7 +15,11 @@ import ScrollToTop from '@/components/atoms/Animated/ScrollToTop'
 // Context
 import { FormationsProvider } from '@/context/FormationsContext'
 
+// Utils
+import { useThemeSync } from '@/utils/theme'
+
 export default function Layout({ children }: { children: React.ReactNode }) {
+    useThemeSync()
     const pathname = usePathname()
     const isAdmin = pathname?.split('/').includes('admin')
 
@@ -31,7 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
     if (isAdmin) {
         return (
-            <div className="admin-container min-h-screen bg-bg text-ink">
+            <div className="admin-container min-h-screen bg-bg-light dark:bg-bg text-ink-light dark:text-ink">
                 {children}
             </div>
         )

@@ -3,6 +3,7 @@ import { Chonburi, Domine, Space_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import { getLocale } from "next-intl/server";
+import { THEME_INIT_SCRIPT } from "@/utils/theme-script";
 
 const mono = Space_Mono({
   variable: "--font-mono",
@@ -41,6 +42,10 @@ export default async function RootLayout({
       className={`${chonburi.variable} ${domine.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Sets the .dark class before the first paint: no theme flash on load. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
       </body>
