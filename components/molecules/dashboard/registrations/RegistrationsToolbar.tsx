@@ -16,20 +16,20 @@ export default function RegistrationsToolbar({
   onAddClick,
 }: RegistrationsToolbarProps) {
   return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-surface p-4 border border-white/6 rounded-px shadow-sm">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-surface-light dark:bg-surface p-4 border border-black/8 dark:border-white/6 rounded-px shadow-sm">
       <div className="flex flex-1 flex-col sm:flex-row gap-3">
         <input
           type="text"
           placeholder="Rechercher par étudiant, formation..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="flex-1 max-w-md bg-surface2 border border-white/6 px-3 py-2 rounded text-[11px] outline-none text-ink placeholder:text-white/20"
+          className="flex-1 max-w-md bg-surface2-light dark:bg-surface2 border border-black/8 dark:border-white/6 px-3 py-2 rounded text-[11px] outline-none text-ink-light dark:text-ink placeholder:text-black/35 dark:placeholder:text-white/20"
         />
 
         <select
           value={statusFilter}
           onChange={(e) => onStatusFilterChange(e.target.value)}
-          className="bg-surface2 border border-white/6 px-3 py-2 rounded text-[11px] outline-none text-ink"
+          className="bg-surface2-light dark:bg-surface2 border border-black/8 dark:border-white/6 px-3 py-2 rounded text-[11px] outline-none text-ink-light dark:text-ink"
         >
           <option value="all">Tous les statuts</option>
           <option value="pending">En attente (Pending)</option>

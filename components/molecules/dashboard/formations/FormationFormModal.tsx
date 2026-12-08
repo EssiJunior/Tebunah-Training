@@ -48,14 +48,14 @@ export default function FormationFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-light/30 dark:bg-black/60 backdrop-blur-sm p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg border border-white/6 bg-surface p-6 rounded shadow-2xl overflow-y-auto max-h-[90vh]"
+        className="w-full max-w-lg border border-black/8 dark:border-white/6 bg-surface-light dark:bg-surface p-6 rounded shadow-2xl overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="font-chonburi text-[15px] font-bold text-accent mb-6">
+        <h2 className="font-chonburi text-[15px] font-bold text-accent-light dark:text-accent mb-6">
           {isEdit ? 'Modifier la formation' : 'Ajouter une formation'}
         </h2>
 
@@ -127,21 +127,21 @@ export default function FormationFormModal({
             />
 
             <div className="flex gap-4 items-center justify-start h-full pt-6">
-              <label className="flex items-center gap-2 text-[11px] text-white/50 select-none cursor-pointer">
+              <label className="flex items-center gap-2 text-[11px] text-black/60 dark:text-white/50 select-none cursor-pointer">
                 <input
                   type="checkbox"
                   checked={values.availableNow}
                   onChange={(e) => handleChange('availableNow', e.target.checked)}
-                  className="accent-accent w-4 h-4 rounded border-white/10"
+                  className="accent-accent-light dark:accent-accent w-4 h-4 rounded border-black/12 dark:border-white/10"
                 />
                 Disponible immédiatement
               </label>
-              <label className="flex items-center gap-2 text-[11px] text-white/50 select-none cursor-pointer">
+              <label className="flex items-center gap-2 text-[11px] text-black/60 dark:text-white/50 select-none cursor-pointer">
                 <input
                   type="checkbox"
                   checked={values.featured}
                   onChange={(e) => handleChange('featured', e.target.checked)}
-                  className="accent-accent w-4 h-4 rounded border-white/10"
+                  className="accent-accent-light dark:accent-accent w-4 h-4 rounded border-black/12 dark:border-white/10"
                 />
                 Populaire
               </label>
@@ -173,11 +173,11 @@ export default function FormationFormModal({
             />
           </div>
 
-          <div className="flex gap-3 justify-end pt-4 border-t border-white/6">
+          <div className="flex gap-3 justify-end pt-4 border-t border-black/8 dark:border-white/6">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-white/10 text-white/60 hover:text-white/80 rounded text-[11px]"
+              className="px-4 py-2 border border-black/12 dark:border-white/10 text-black/70 dark:text-white/60 hover:text-black/80 dark:hover:text-white/80 rounded text-[11px]"
             >
               Annuler
             </button>

@@ -76,24 +76,24 @@ export default function RegistrationFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-light/30 dark:bg-black/60 backdrop-blur-sm p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md border border-white/6 bg-surface p-6 rounded shadow-2xl"
+        className="w-full max-w-md border border-black/8 dark:border-white/6 bg-surface-light dark:bg-surface p-6 rounded shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="font-chonburi text-[15px] font-bold text-accent mb-6">
+        <h2 className="font-chonburi text-[15px] font-bold text-accent-light dark:text-accent mb-6">
           {isEdit ? "Modifier l'inscription" : 'Inscrire un étudiant'}
         </h2>
 
         {isEdit && editingReg && (
-          <div className="mb-4 bg-white/5 p-3 border border-white/6 rounded text-[10px] space-y-1">
-            <p className="text-white/40">
-              Étudiant : <span className="text-white/80 font-bold">{editingReg.student.name}</span>
+          <div className="mb-4 bg-black/4 dark:bg-white/5 p-3 border border-black/8 dark:border-white/6 rounded text-[10px] space-y-1">
+            <p className="text-black/55 dark:text-white/40">
+              Étudiant : <span className="text-black/80 dark:text-white/80 font-bold">{editingReg.student.name}</span>
             </p>
-            <p className="text-white/40">
-              Formation : <span className="text-white/80 font-bold">{editingReg.formation.metaTitle}</span>
+            <p className="text-black/55 dark:text-white/40">
+              Formation : <span className="text-black/80 dark:text-white/80 font-bold">{editingReg.formation.metaTitle}</span>
             </p>
           </div>
         )}
@@ -200,11 +200,11 @@ export default function RegistrationFormModal({
             }
           />
 
-          <div className="flex gap-3 justify-end pt-4 border-t border-white/6">
+          <div className="flex gap-3 justify-end pt-4 border-t border-black/8 dark:border-white/6">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-white/10 text-white/60 hover:text-white/80 rounded text-[11px]"
+              className="px-4 py-2 border border-black/12 dark:border-white/10 text-black/70 dark:text-white/60 hover:text-black/80 dark:hover:text-white/80 rounded text-[11px]"
             >
               Annuler
             </button>

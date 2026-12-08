@@ -35,13 +35,13 @@ const RecentRegistrations = () => {
     }, [dispatchRegistrations, user?.token])
 
     return (
-        <div className="lg:col-span-2 border border-white/6 bg-surface p-6 rounded-px flex flex-col justify-between">
+        <div className="lg:col-span-2 border border-black/8 dark:border-white/6 bg-surface-light dark:bg-surface p-6 rounded-px flex flex-col justify-between">
         <div>
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/6">
-            <h6 className="text-[14px] text-ink font-bold">Dernières Inscriptions</h6>
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-black/8 dark:border-white/6">
+            <h6 className="text-[14px] text-ink-light dark:text-ink font-bold">Dernières Inscriptions</h6>
             <a
                 href={`/${locale}/admin/registrations`}
-                className="text-[11px] text-accent hover:underline flex items-center gap-1"
+                className="text-[11px] text-accent-light dark:text-accent hover:underline flex items-center gap-1"
             >
                 Voir toutes les inscriptions <MoveRight size={20} />
             </a>

@@ -71,20 +71,20 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col justify-center items-center px-4 relative overflow-hidden font-mono selection:bg-accent selection:text-bg">
+    <div className="min-h-screen bg-bg-light dark:bg-bg flex flex-col justify-center items-center px-4 relative overflow-hidden font-mono selection:bg-accent selection:text-bg">
       {/* Decorative background glow circles */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/4 right-1/4 translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-accent/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-light/10 dark:bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-accent-light/10 dark:bg-accent/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-96 h-96 bg-blue-ice/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-1/4 translate-x-1/2 translate-y-1/2 w-48 h-48 bg-fuchsia-500/10 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Main card */}
-      <div className="w-full max-w-[420px] border border-white/6 bg-surface/50 backdrop-blur-xl p-8 rounded-px md:shadow-2xl md:shadow-black/45 relative z-10">
+      <div className="w-full max-w-[420px] border border-black/8 dark:border-white/6 bg-surface-light/50 dark:bg-surface/50 backdrop-blur-xl p-8 rounded-px md:shadow-2xl md:shadow-black/8 dark:md:shadow-black/45 relative z-10">
 
         {/* Branding & Logo */}
         <div className="text-center mb-8">
           <Logo className="inline-flex scale-110 mb-4" />
-          <h6 className="text-[11px] text-white/30 tracking-widest uppercase">
+          <h6 className="text-[11px] text-black/45 dark:text-white/30 tracking-widest uppercase">
             Portail Administration
           </h6>
         </div>
@@ -127,7 +127,7 @@ export default function AdminLoginPage() {
               initial={{ opacity: 0, y: -15 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="flex items-center  gap-2 text-red-400 bg-red-400/10 px-2 py-1 mb-4 rounded-lg text-[13px] overflow-hidden text-ellipsis whitespace-nowrap">
+              className="flex items-center  gap-2 text-red-600 dark:text-red-400 bg-red-400/10 px-2 py-1 mb-4 rounded-lg text-[13px] overflow-hidden text-ellipsis whitespace-nowrap">
               <AlertCircle size={16} />
               {alert.message}
             </motion.p>}
@@ -143,7 +143,7 @@ export default function AdminLoginPage() {
       </div>
 
       {/* Footer disclaimer */}
-      <p className="mt-8 text-[10px] text-white/20 tracking-wider">
+      <p className="mt-8 text-[10px] text-black/35 dark:text-white/20 tracking-wider">
         © 2026 Tebunah Training. Tous droits réservés.
       </p>
     </div>

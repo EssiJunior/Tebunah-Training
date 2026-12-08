@@ -20,7 +20,7 @@ const MiniBarChart = ({ bars, height = 64 }: { bars: Bar[]; height?: number }) =
                             style={{ backgroundColor: bar.color }}
                         />
                     </div>
-                    <span className="font-mono text-[8px] text-white/30 uppercase tracking-wider">
+                    <span className="font-mono text-[8px] text-black/45 dark:text-white/30 uppercase tracking-wider">
                         {bar.label}
                     </span>
                 </div>

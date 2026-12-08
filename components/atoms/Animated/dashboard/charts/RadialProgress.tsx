@@ -6,7 +6,7 @@ const RadialProgress = ({
     percent,
     size = 64,
     stroke = 6,
-    color = 'var(--color-accent, #ffd250)',
+    color = 'var(--accent-fg, #ffd250)',
 }: {
     percent: number
     size?: number
@@ -24,7 +24,7 @@ const RadialProgress = ({
                 cy={size / 2}
                 r={radius}
                 fill="none"
-                stroke="rgba(255,255,255,0.08)"
+                style={{ stroke: 'rgb(var(--contrast-rgb) / 0.08)' }}
                 strokeWidth={stroke}
             />
             <motion.circle
@@ -32,7 +32,7 @@ const RadialProgress = ({
                 cy={size / 2}
                 r={radius}
                 fill="none"
-                stroke={color}
+                style={{ stroke: color }}
                 strokeWidth={stroke}
                 strokeLinecap="round"
                 strokeDasharray={circumference}

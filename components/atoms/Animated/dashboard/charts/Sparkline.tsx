@@ -6,7 +6,7 @@ const Sparkline = ({
     points,
     width = 140,
     height = 44,
-    color = 'var(--color-accent, #ffd250)',
+    color = 'var(--accent-fg, #ffd250)',
 }: {
     points: number[]
     width?: number
@@ -32,8 +32,8 @@ const Sparkline = ({
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
             <defs>
                 <linearGradient id="sparklineFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor={color} stopOpacity="0.35" />
-                    <stop offset="100%" stopColor={color} stopOpacity="0" />
+                    <stop offset="0%" style={{ stopColor: color }} stopOpacity="0.35" />
+                    <stop offset="100%" style={{ stopColor: color }} stopOpacity="0" />
                 </linearGradient>
             </defs>
             <motion.path
@@ -46,7 +46,7 @@ const Sparkline = ({
             <motion.path
                 d={linePath}
                 fill="none"
-                stroke={color}
+                style={{ stroke: color }}
                 strokeWidth={1.5}
                 strokeLinecap="round"
                 strokeLinejoin="round"

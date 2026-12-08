@@ -85,21 +85,21 @@ export default function AdminDashboardPage() {
 
         <GlassStatCard
           label="Étudiants Inscrits"
-          icon={<Users size={18} className='text-white/50 group-hover:text-accent transition-colors ease-in-out duration-300' />}
+          icon={<Users size={18} className='text-black/60 dark:text-white/50 group-hover:text-accent-light dark:group-hover:text-accent transition-colors ease-in-out duration-300' />}
           delay={0}
           value={<AnimatedCounter value={totalStudents} />}
           chart={<RadialProgress percent={100} />}
           footer={
             <div className="flex items-center justify-between">
-              <span className="text-green-400 font-semibold">100% Actif</span>
-              <a href={`/${locale}/admin/students`} className="text-accent hover:underline">Gérer →</a>
+              <span className="text-green-600 dark:text-green-400 font-semibold">100% Actif</span>
+              <a href={`/${locale}/admin/students`} className="text-accent-light dark:text-accent hover:underline">Gérer →</a>
             </div>
           }
         />
 
         <GlassStatCard
           label="Inscriptions Totales"
-          icon={<UserPlus2 size={18} className='text-white/50 group-hover:text-accent transition-colors ease-in-out duration-300' />}
+          icon={<UserPlus2 size={18} className='text-black/60 dark:text-white/50 group-hover:text-accent-light dark:group-hover:text-accent transition-colors ease-in-out duration-300' />}
           delay={0.08}
           value={<AnimatedCounter value={totalRegistrations} />}
           chart={
@@ -112,43 +112,43 @@ export default function AdminDashboardPage() {
             />
           }
           footer={
-            <div className="flex items-center gap-2 text-white/40">
-              <span className="text-yellow-400">{pendingCount} en attente</span>
+            <div className="flex items-center gap-2 text-black/55 dark:text-white/40">
+              <span className="text-yellow-700 dark:text-yellow-400">{pendingCount} en attente</span>
               <span>·</span>
-              <span className="text-green-400">{confirmedCount} validées</span>
+              <span className="text-green-600 dark:text-green-400">{confirmedCount} validées</span>
             </div>
           }
         />
 
         <GlassStatCard
           label="Formations Actives"
-          icon={<Book size={18} className='text-white/50 group-hover:text-accent transition-colors ease-in-out duration-300' />}
+          icon={<Book size={18} className='text-black/60 dark:text-white/50 group-hover:text-accent-light dark:group-hover:text-accent transition-colors ease-in-out duration-300' />}
           delay={0.16}
           value={<AnimatedCounter value={totalFormations} />}
           chart={<DonutChart segments={donutSegments} />}
           footer={
             <div className="flex items-center justify-between">
-              <span className="text-white/40">{donutSegments.length} catégories</span>
-              <a href={`/${locale}/admin/formations`} className="text-accent hover:underline">Gérer →</a>
+              <span className="text-black/55 dark:text-white/40">{donutSegments.length} catégories</span>
+              <a href={`/${locale}/admin/formations`} className="text-accent-light dark:text-accent hover:underline">Gérer →</a>
             </div>
           }
         />
 
         <GlassStatCard
           label="Revenu Confirmé"
-          icon={<Coins size={18} className='text-white/50 group-hover:text-accent transition-colors ease-in-out duration-300' />}
+          icon={<Coins size={18} className='text-black/60 dark:text-white/50 group-hover:text-accent-light dark:group-hover:text-accent transition-colors ease-in-out duration-300' />}
           delay={0.24}
           glow
           value={
-            <span className="text-accent">
+            <span className="text-accent-light dark:text-accent">
               <AnimatedCounter value={totalRevenue} formatter={n => Math.round(n).toLocaleString()} /> FCFA
             </span>
           }
           chart={revenueTrend.length > 1 ? <Sparkline points={revenueTrend} /> : undefined}
           footer={
             <div className="flex items-center justify-between">
-              <span className="text-white/40">Inscriptions validées</span>
-              <span className="text-white/30">Mock</span>
+              <span className="text-black/55 dark:text-white/40">Inscriptions validées</span>
+              <span className="text-black/45 dark:text-white/30">Mock</span>
             </div>
           }
         />

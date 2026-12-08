@@ -24,7 +24,7 @@ export default function FormationsGrid({
 
   if (error) {
     return (
-      <div className="border border-white/6 bg-surface p-12 text-center text-red-400 text-[12px] rounded-px">
+      <div className="border border-black/8 dark:border-white/6 bg-surface-light dark:bg-surface p-12 text-center text-red-600 dark:text-red-400 text-[12px] rounded-px">
         Erreur lors du chargement des formations: {error}
       </div>
     )
@@ -32,7 +32,7 @@ export default function FormationsGrid({
 
   if (formations.length === 0) {
     return (
-      <div className="border border-white/6 bg-surface p-12 text-center text-white/30 text-[12px] rounded-px">
+      <div className="border border-black/8 dark:border-white/6 bg-surface-light dark:bg-surface p-12 text-center text-black/45 dark:text-white/30 text-[12px] rounded-px">
         Aucune formation ne correspond à votre recherche.
       </div>
     )
