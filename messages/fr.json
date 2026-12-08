@@ -983,7 +983,9 @@
         "contact": "Contact",
         "apply": "Candidater",
         "menu": "Menu",
-        "replyTime": "Réponse sous 24h · Yaoundé, CM"
+        "replyTime": "Réponse sous 24h · Yaoundé, CM",
+        "themeToLight": "Passer au thème clair",
+        "themeToDark": "Passer au thème sombre"
     },
     "Header": {
         "profile": "Mon profil",

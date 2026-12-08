@@ -1,4 +1,5 @@
 import ToggleLanguages from '@/components/atoms/ToggleLanguages'
+import ThemeToggle from '@/components/atoms/Animated/ThemeToggle'
 import { usePathname } from 'next/navigation'
 import React from 'react'
 
@@ -21,6 +22,7 @@ const TopNav = () => {
             <div className="flex items-center gap-4 text-[11px]">
                 <span className="text-white/30">Yaoundé, Cameroun</span>
                 <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                <ThemeToggle />
                 <ToggleLanguages />
             </div>
         </header>

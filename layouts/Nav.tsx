@@ -12,6 +12,7 @@ import { motion, useScroll, useSpring } from 'motion/react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import ToggleLanguages from '@/components/atoms/ToggleLanguages';
+import ThemeToggle from '@/components/atoms/Animated/ThemeToggle';
 import Button from '@/components/atoms/Button';
 
 export default function Nav() {
@@ -112,6 +113,7 @@ export default function Nav() {
               ))}
             </div>
 
+            <ThemeToggle />
             <ToggleLanguages />
 
             {/* CTA — desktop */}
