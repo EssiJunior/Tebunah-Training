@@ -5,8 +5,8 @@ import { useRouter, usePathname } from 'next/navigation'
 import { useAdmin } from '@/context/AdminContext'
 import Field from '@/components/atoms/Field'
 import Logo from '@/components/atoms/Logo'
-import { AlertCircle } from 'lucide-react'
-import { motion } from 'motion/react'
+import { AlertCircle, Eye, EyeOff } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import Button from '@/components/atoms/Button'
 import { userSignIn } from '@/requests/auth'
 import { setTimeout } from 'timers'
@@ -22,6 +22,7 @@ export default function AdminLoginPage() {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
 
   const [alert, setAlert] = useState({
     type: '',
@@ -110,14 +111,40 @@ export default function AdminLoginPage() {
           <Field
             label="Mot de Passe"
             input={
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full"
-                disabled={isSubmitting}
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  // pr-10! wins over Field's [&_input]:px-3, leaving room for the eye button.
+                  className="w-full pr-10!"
+                  autoComplete="current-password"
+                  disabled={isSubmitting}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(s => !s)}
+                  disabled={isSubmitting}
+                  aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  aria-pressed={showPassword}
+                  title={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                  className="absolute inset-y-0 right-0 grid w-10 place-items-center text-black/40 hover:text-accent-light focus-visible:text-accent-light focus-visible:outline-none dark:text-white/30 dark:hover:text-accent dark:focus-visible:text-accent transition-colors disabled:opacity-50"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={showPassword ? 'hide' : 'show'}
+                      initial={{ opacity: 0, scale: 0.6, rotate: -45 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      exit={{ opacity: 0, scale: 0.6, rotate: 45 }}
+                      transition={{ duration: 0.15 }}
+                      className="grid place-items-center"
+                    >
+                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </motion.span>
+                  </AnimatePresence>
+                </button>
+              </div>
             }
             error={alert.type === 'error' && alert.tag === 'password' ? alert.message : ''}
           />
