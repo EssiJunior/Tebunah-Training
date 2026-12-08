@@ -40,8 +40,8 @@ export default function Formations() {
               className={[
                 'text-[11px] px-4.5 py-2 rounded-full tracking-[0.06em] transition-all duration-200',
                 active === cat.id
-                  ? 'border border-accent/50 text-accent bg-accent/6'
-                  : 'border border-white/8 text-white/40 hover:border-white/20 hover:text-white/60',
+                  ? 'border border-accent-light/50 dark:border-accent/50 text-accent-light dark:text-accent bg-accent-light/6 dark:bg-accent/6'
+                  : 'border border-black/10 dark:border-white/8 text-black/55 dark:text-white/40 hover:border-black/22 dark:hover:border-white/20 hover:text-black/70 dark:hover:text-white/60',
               ].join(' ')}
             >
               {t(`categories.${cat.id}`)}
@@ -56,13 +56,13 @@ export default function Formations() {
           className={[
             'text-[11px] px-4.5 py-2 rounded-full tracking-[0.06em] transition-all duration-200 flex items-center gap-1.5 ml-auto',
             showAvailableOnly
-              ? 'border border-green-500/40 text-green-400 bg-green-500/6'
-              : 'border border-white/8 text-white/40 hover:border-white/20 hover:text-white/60',
+              ? 'border border-green-500/40 text-green-600 dark:text-green-400 bg-green-500/6'
+              : 'border border-black/10 dark:border-white/8 text-black/55 dark:text-white/40 hover:border-black/22 dark:hover:border-white/20 hover:text-black/70 dark:hover:text-white/60',
           ].join(' ')}
         >
           <span className={[
             'w-1.5 h-1.5 rounded-full inline-block',
-            showAvailableOnly ? 'bg-green-400' : 'bg-white/20',
+            showAvailableOnly ? 'bg-green-400' : 'bg-black/12 dark:bg-white/20',
           ].join(' ')} />
           {t('availableNow')}
         </motion.button>
@@ -70,7 +70,7 @@ export default function Formations() {
 
       <motion.div
         layout
-        className="grid gap-px bg-white/4 border border-white/4 rounded overflow-hidden"
+        className="grid gap-px bg-black/4 dark:bg-white/4 border border-black/6 dark:border-white/4 rounded overflow-hidden"
         style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}
       >
         <AnimatePresence mode="popLayout">
@@ -78,7 +78,7 @@ export default function Formations() {
         </AnimatePresence>
       </motion.div>
 
-      <motion.p layout className="font-mono text-[11px] text-white/20 mt-4 text-right">
+      <motion.p layout className="font-mono text-[11px] text-black/35 dark:text-white/20 mt-4 text-right">
         {t('count', { count: filtered.length })}
         {showAvailableOnly ? t('availableNowSuffix') : ''}
       </motion.p>

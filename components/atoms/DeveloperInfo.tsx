@@ -22,7 +22,7 @@ const DeveloperInfo = ({ className }: { className?: string }) => {
           strokeLinejoin="round" />
       </svg>
       {t('by')}
-      <Link href="https://essijunior.com" target="_blank" className="text-accent hover:underline">Essi Junior</Link>
+      <Link href="https://essijunior.com" target="_blank" className="text-accent-light dark:text-accent hover:underline">Essi Junior</Link>
     </motion.p>
   );
 };

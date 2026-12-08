@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useTheme } from '@/utils/theme'
 
 /* ─────────────────────────────────────────────────────────────────────────
    GridBackground
@@ -23,6 +24,10 @@ import { useEffect, useRef } from 'react'
 
 const CELL = 48            // grid cell size in CSS pixels
 const ACCENT: [number, number, number] = [255, 210, 80]  // secondary flash color
+// The light theme draws in the darker gold (--color-accent-light) on navy-tinted
+// lines: bright yellow and white lines vanish on a light background.
+const ACCENT_LIGHT: [number, number, number] = [138, 101, 0]
+const LINE_RGB = { dark: '255,255,255', light: '0,25,58' }
 const LINE_ALPHA = 0.10          // base grid line alpha
 
 // Numeric tokens to display as particles
@@ -84,6 +89,13 @@ function makeParticle(cols: number, rows: number): Particle {
 
 export default function GridBackground() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
+    // Read by the animation loop each frame, so a theme switch needs no restart.
+    const isDark = useTheme() === 'dark'
+    const isDarkRef = useRef(isDark)
+
+    useEffect(() => {
+        isDarkRef.current = isDark
+    }, [isDark])
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -104,6 +116,7 @@ export default function GridBackground() {
 
         const particles: Particle[] = []
         const nodes: Node[] = []
+        let gridDark = isDarkRef.current // theme the cached grid was drawn in
 
         /* ── Sizing ──────────────────────────────────────── */
         function resize() {
@@ -131,8 +144,9 @@ export default function GridBackground() {
 
         /* ── Static grid (drawn to offscreen canvas) ─────── */
         function drawStaticGrid() {
+            gridDark = isDarkRef.current
             gCtx.clearRect(0, 0, W, H)
-            gCtx.strokeStyle = `rgba(255,255,255,${LINE_ALPHA})`
+            gCtx.strokeStyle = `rgba(${gridDark ? LINE_RGB.dark : LINE_RGB.light},${LINE_ALPHA})`
             gCtx.lineWidth = 0.5
 
             // vertical lines
@@ -168,6 +182,10 @@ export default function GridBackground() {
         function draw(t: number) {
             ctx.clearRect(0, 0, W, H)
 
+            const dark = isDarkRef.current
+            const acc = (dark ? ACCENT : ACCENT_LIGHT).join(',')
+            if (dark !== gridDark) drawStaticGrid()
+
             // 1. Draw cached static grid
             ctx.drawImage(gridCanvas, 0, 0, W * dpr, H * dpr, 0, 0, W, H)
 
@@ -176,7 +194,7 @@ export default function GridBackground() {
             mouseY += (targetMY - mouseY) * 0.04
 
             const grd = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, Math.max(W, H) * 0.65)
-            grd.addColorStop(0, `rgba(${ACCENT.join(',')},0.18)`)
+            grd.addColorStop(0, `rgba(${ACCENT.join(',')},${dark ? 0.18 : 0.22})`)
             grd.addColorStop(0.4, `rgba(${ACCENT.join(',')},0.06)`)
             grd.addColorStop(1, 'transparent')
             ctx.fillStyle = grd
@@ -227,7 +245,7 @@ export default function GridBackground() {
                 // Draw token
                 const brightness = 0.7 + 0.3 * Math.sin(p.pulse)
                 const a = p.alpha * brightness
-                const [r, g, b] = p.color
+                const [r, g, b] = dark ? p.color : ACCENT_LIGHT
                 ctx.save()
                 ctx.globalAlpha = a
                 ctx.font = `${Math.floor(p.size)}px 'DM Mono', monospace`
@@ -257,8 +275,8 @@ export default function GridBackground() {
 
                 // Outer halo
                 const halo = ctx.createRadialGradient(x, y, 0, x, y, 18)
-                halo.addColorStop(0, `rgba(${ACCENT.join(',')},${n.alpha * 0.7})`)
-                halo.addColorStop(0.5, `rgba(${ACCENT.join(',')},${n.alpha * 0.2})`)
+                halo.addColorStop(0, `rgba(${acc},${n.alpha * 0.7})`)
+                halo.addColorStop(0.5, `rgba(${acc},${n.alpha * 0.2})`)
                 halo.addColorStop(1, 'transparent')
                 ctx.fillStyle = halo
                 ctx.beginPath()
@@ -268,7 +286,7 @@ export default function GridBackground() {
                 // Center dot
                 ctx.beginPath()
                 ctx.arc(x, y, 2.5, 0, Math.PI * 2)
-                ctx.fillStyle = `rgba(${ACCENT.join(',')},${n.alpha})`
+                ctx.fillStyle = `rgba(${acc},${n.alpha})`
                 ctx.fill()
 
                 n.alpha -= n.decay

@@ -82,8 +82,8 @@ const ScrollToTop = () => {
             />
             <defs>
               <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="rgb(255,210,45)" />
-                <stop offset="100%" stopColor="rgb(255,210,45)" />
+                <stop offset="0%" style={{ stopColor: 'var(--accent-fg)' }} />
+                <stop offset="100%" style={{ stopColor: 'var(--accent-fg)' }} />
               </linearGradient>
             </defs>
           </svg>
@@ -92,7 +92,7 @@ const ScrollToTop = () => {
         {/* Scroll to Top Button - Centered in Circle */}
         {showScroll && (
           <button
-            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-accent text-bg p-2.5 rounded-full cursor-pointer shadow-md hover:shadow-lg hover:bg-white transition-all duration-300 ease-in-out hover:-rotate-10 group"
+            className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-accent text-bg p-2.5 rounded-full cursor-pointer shadow-md hover:shadow-lg hover:bg-ink-light hover:text-accent dark:hover:bg-white dark:hover:text-bg transition-all duration-300 ease-in-out hover:-rotate-10 group"
             onClick={scrollToTop}
           >
             <svg

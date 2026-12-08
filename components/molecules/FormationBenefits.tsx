@@ -51,11 +51,11 @@ const FormationBenefits = ({ formationId, benefits }: Props) => {
 
   return (
     <section className="py-4">
-      <p className="font-mono text-[10px] text-white/20 tracking-widest uppercase mb-2">
+      <p className="font-mono text-[10px] text-black/35 dark:text-white/20 tracking-widest uppercase mb-2">
         {t('benefits.eyebrow')}
       </p>
-      <h2 className="text-accent">{t('benefits.heading')}</h2>
-      <p className="text-[12px] text-white/45 mb-8">
+      <h2 className="text-accent-light dark:text-accent">{t('benefits.heading')}</h2>
+      <p className="text-[12px] text-black/60 dark:text-white/45 mb-8">
         {t('benefits.subheading')}
       </p>
 
@@ -74,7 +74,7 @@ const FormationBenefits = ({ formationId, benefits }: Props) => {
           return (
             <div
               key={i}
-              className="border border-white/6 bg-surface rounded overflow-hidden"
+              className="border border-black/8 dark:border-white/6 bg-surface-light dark:bg-surface rounded overflow-hidden"
             >
               <button
                 onClick={() => toggle(i)}
@@ -113,7 +113,7 @@ const FormationBenefits = ({ formationId, benefits }: Props) => {
                     transition={{ duration: 0.26, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <ul className="border-t border-white/6 divide-y divide-white/6 px-4 pb-3 pt-1">
+                    <ul className="border-t border-black/8 dark:border-white/6 divide-y divide-black/8 dark:divide-white/6 px-4 pb-3 pt-1">
                       {items.map((item) => (
                         <li
                           key={item}

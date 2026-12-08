@@ -34,7 +34,7 @@ export default function FormationDetail({
       >
         <Link
           href="/#formations"
-          className="inline-flex items-center gap-2 font-mono text-[11px] text-white/30 hover:text-white/60 transition-colors mb-8"
+          className="inline-flex items-center gap-2 font-mono text-[11px] text-black/45 dark:text-white/30 hover:text-black/70 dark:hover:text-white/60 transition-colors mb-8"
         >
           ← {t("back")}
         </Link>
@@ -61,11 +61,11 @@ export default function FormationDetail({
           </span>
 
           {formation.availableNow ? (
-            <span className="font-mono text-[10px] px-2.5 py-1 rounded-px border border-green-500/30 text-green-400">
+            <span className="font-mono text-[10px] px-2.5 py-1 rounded-px border border-green-500/30 text-green-600 dark:text-green-400">
               ● {tForms('statusAvailable')}
             </span>
           ) : (
-            <span className="font-mono text-[10px] px-2.5 py-1 rounded-px border border-white/10 text-white/30">
+            <span className="font-mono text-[10px] px-2.5 py-1 rounded-px border border-black/12 dark:border-white/10 text-black/45 dark:text-white/30">
               {tForms('statusSoon')}
             </span>
           )}
@@ -80,7 +80,7 @@ export default function FormationDetail({
         </h1>
 
         {/* Description */}
-        <p className="text-[13px] text-white/45 leading-[1.85] max-w-xl">
+        <p className="text-[13px] text-black/60 dark:text-white/45 leading-[1.85] max-w-xl">
           {tData(`${formation.id}.description`)}
         </p>
       </motion.div>
@@ -96,16 +96,16 @@ export default function FormationDetail({
         }}
         className="mb-10"
       >
-        <p className="font-mono text-[10px] text-white/20 tracking-widest uppercase mb-4">
+        <p className="font-mono text-[10px] text-black/35 dark:text-white/20 tracking-widest uppercase mb-4">
           {t("details")}
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/4 border border-white/4 rounded overflow-hidden">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-black/4 dark:bg-white/4 border border-black/6 dark:border-white/4 rounded overflow-hidden">
           {META_ITEMS.map(({ label, value }) => (
-            <div key={label} className="bg-surface p-4 flex flex-col gap-1">
-              <span className="font-mono text-[9px] text-white/20 tracking-widest uppercase">
+            <div key={label} className="bg-surface-light dark:bg-surface p-4 flex flex-col gap-1">
+              <span className="font-mono text-[9px] text-black/35 dark:text-white/20 tracking-widest uppercase">
                 {label}
               </span>
-              <span className="text-[12px] text-white/60 leading-snug">
+              <span className="text-[12px] text-black/70 dark:text-white/60 leading-snug">
                 {value}
               </span>
             </div>
@@ -124,7 +124,7 @@ export default function FormationDetail({
         }}
         className="mb-12"
       >
-        <p className="font-mono text-[10px] text-white/20 tracking-widest uppercase mb-4">
+        <p className="font-mono text-[10px] text-black/35 dark:text-white/20 tracking-widest uppercase mb-4">
           {t("prices")}
         </p>
         <div className="grid grid-cols-2 gap-3">
@@ -145,20 +145,20 @@ export default function FormationDetail({
             <div
               key={mode}
               className={[
-                "p-5 rounded flex flex-col gap-1 border border-white/6 bg-surface",
+                "p-5 rounded flex flex-col gap-1 border border-black/8 dark:border-white/6 bg-surface-light dark:bg-surface",
               ].join(" ")}
             >
-              <span className="font-mono text-[10px] text-white/25 tracking-widest uppercase">
+              <span className="font-mono text-[10px] text-black/40 dark:text-white/25 tracking-widest uppercase">
                 {mode}
               </span>
               <span
                 className={[
-                  "text-[22px] font-extrabold text-white/70",
+                  "text-[22px] font-extrabold text-black/75 dark:text-white/70",
                 ].join(" ")}
               >
                 {label}
               </span>
-              <span className="font-mono text-[10px] text-white/20">
+              <span className="font-mono text-[10px] text-black/35 dark:text-white/20">
                 {note}
               </span>
             </div>
@@ -169,7 +169,7 @@ export default function FormationDetail({
       <FormationBenefits formationId={formation.id} benefits={formation.benefits} />
 
       {/* Divider */}
-      <div className="border-t border-white/6 mb-12" />
+      <div className="border-t border-black/8 dark:border-white/6 mb-12" />
 
       {/* Registration form */}
       <motion.div
@@ -182,10 +182,10 @@ export default function FormationDetail({
         }}
       >
         <div className="mb-6">
-          <h2 className="font-display text-[20px] font-bold text-ink mb-1">
+          <h2 className="font-display text-[20px] font-bold text-ink-light dark:text-ink mb-1">
             {t("preenrole")}
           </h2>
-          <p className="font-mono text-[12px] text-white/30 leading-relaxed">
+          <p className="font-mono text-[12px] text-black/45 dark:text-white/30 leading-relaxed">
             {t("form.description")}
           </p>
         </div>

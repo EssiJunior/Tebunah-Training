@@ -69,19 +69,19 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
     if (status === 'sent') {
         return (
             <div className="flex flex-col items-center gap-3 py-10 text-center">
-                <div className="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center text-green-400 text-2xl">
+                <div className="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center text-green-600 dark:text-green-400 text-2xl">
                     ✓
                 </div>
-                <p className="font-display text-[16px] font-bold text-ink">
+                <p className="font-display text-[16px] font-bold text-ink-light dark:text-ink">
                     {tF('form.success.title')}
                 </p>
-                <p className="font-mono text-[12px] text-white/40 max-w-xs leading-relaxed">
+                <p className="font-mono text-[12px] text-black/55 dark:text-white/40 max-w-xs leading-relaxed">
                     {tF('form.success.body')}{' '}
-                    <span className="text-white/60">{t(formation.id + ".title")}</span>.
+                    <span className="text-black/70 dark:text-white/60">{t(formation.id + ".title")}</span>.
                 </p>
                 <button
                     onClick={() => setStatus('idle')}
-                    className="font-mono text-[11px] text-white/30 hover:text-white/50 mt-2 transition-colors"
+                    className="font-mono text-[11px] text-black/45 dark:text-white/30 hover:text-black/60 dark:hover:text-white/50 mt-2 transition-colors"
                 >
                     {tF('form.success.again')}
                 </button>
@@ -133,7 +133,7 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
 
             {/* Format toggle */}
             <div className="flex flex-col gap-2">
-                <span className="font-mono text-[11px] text-white/30 uppercase tracking-widest">
+                <span className="font-mono text-[11px] text-black/45 dark:text-white/30 uppercase tracking-widest">
                     {tF('form.fields.format')}
                 </span>
                 <div className="grid grid-cols-2 gap-3">
@@ -151,20 +151,20 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
                             className={[
                                 'flex flex-col items-start gap-1 p-4 rounded border transition-all duration-150 text-left',
                                 form.format === mode
-                                    ? 'border-accent/40 bg-accent/5'
-                                    : 'border-white/8 bg-surface hover:border-white/15',
+                                    ? 'border-accent-light/40 dark:border-accent/40 bg-accent-light/5 dark:bg-accent/5'
+                                    : 'border-black/10 dark:border-white/8 bg-surface-light dark:bg-surface hover:border-black/18 dark:hover:border-white/15',
                             ].join(' ')}
                         >
-                            <span className="font-mono text-[11px] text-white/50">
+                            <span className="font-mono text-[11px] text-black/60 dark:text-white/50">
                                 {mode === 'onsite' ? `🏢 ${tF('form.format.onsiteLabel')}` : `💻 ${tF('form.format.onlineLabel')}`}
                             </span>
                             <span className={[
                                 'font-display text-[16px] font-extrabold',
-                                form.format === mode ? 'text-accent' : 'text-white/60',
+                                form.format === mode ? 'text-accent-light dark:text-accent' : 'text-black/70 dark:text-white/60',
                             ].join(' ')}>
                                 {mode === 'onsite' ? formation.priceOnsiteLabel : formation.priceOnlineLabel}
                             </span>
-                            <span className="font-mono text-[10px] text-white/25">
+                            <span className="font-mono text-[10px] text-black/40 dark:text-white/25">
                                 {mode === 'onsite' ? tF('onsite') : tF('online')}
                             </span>
                         </button>
@@ -175,7 +175,7 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
             {/* Session timing — onsite only */}
             {form.format === 'onsite' && (
                 <div className="flex flex-col gap-2">
-                    <span className="font-mono text-[11px] text-white/30 uppercase tracking-widest">
+                    <span className="font-mono text-[11px] text-black/45 dark:text-white/30 uppercase tracking-widest">
                         {tF('form.fields.session')}
                     </span>
                     <div className="grid grid-cols-2 gap-3">
@@ -186,16 +186,16 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
                                 className={[
                                     'flex flex-col items-start gap-1 p-4 rounded border transition-all duration-150 text-left',
                                     form.session === sess
-                                        ? 'border-accent/40 bg-accent/5'
-                                        : 'border-white/8 bg-surface hover:border-white/15',
+                                        ? 'border-accent-light/40 dark:border-accent/40 bg-accent-light/5 dark:bg-accent/5'
+                                        : 'border-black/10 dark:border-white/8 bg-surface-light dark:bg-surface hover:border-black/18 dark:hover:border-white/15',
                                 ].join(' ')}
                             >
-                                <span className="font-mono text-[11px] text-white/50">
+                                <span className="font-mono text-[11px] text-black/60 dark:text-white/50">
                                     {sess === 'journée' ? `☀️ ${tF('form.timeslot.morningLabel')}` : `🌙 ${tF('form.timeslot.eveningLabel')}`}
                                 </span>
                                 <span className={[
                                     'font-display text-[14px] font-extrabold',
-                                    form.session === sess ? 'text-accent' : 'text-white/60',
+                                    form.session === sess ? 'text-accent-light dark:text-accent' : 'text-black/70 dark:text-white/60',
                                 ].join(' ')}>
                                     {sess === 'journée' ? tF('form.timeslot.morningHours') : tF('form.timeslot.eveningHours')}
                                 </span>
@@ -220,10 +220,10 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
             />
 
             {/* Summary line */}
-            <p className="font-mono text-[11px] text-white/25 leading-relaxed">
+            <p className="font-mono text-[11px] text-black/40 dark:text-white/25 leading-relaxed">
                 {tF('form.summary.prefix')}{' '}
-                <span className="text-white/50">{t(formation.id + ".title")}</span>
-                {' · '}<span className="text-accent">{displayPrice}</span>
+                <span className="text-black/60 dark:text-white/50">{t(formation.id + ".title")}</span>
+                {' · '}<span className="text-accent-light dark:text-accent">{displayPrice}</span>
                 {' · '}{form.format === 'onsite' ? tF('form.format.onsiteLabel') : tF('form.format.onlineLabel')}
             </p>
 
@@ -232,12 +232,12 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="bg-accent/10 border border-accent/20 rounded px-3.5 py-1 flex items-center gap-2"
+                className="bg-accent-light/10 dark:bg-accent/10 border border-accent-light/20 dark:border-accent/20 rounded px-3.5 py-1 flex items-center gap-2"
             >
-                <span className="text-accent text-lg shrink-0">ℹ</span>
-                <p className="font-mono text-[11px] text-white/60 leading-relaxed whitespace-nowrap text-ellipsis overflow-hidden">
+                <span className="text-accent-light dark:text-accent text-lg shrink-0">ℹ</span>
+                <p className="font-mono text-[11px] text-black/70 dark:text-white/60 leading-relaxed whitespace-nowrap text-ellipsis overflow-hidden">
                     {tF('form.fee.label')}{' '}
-                    <span className="text-accent font-semibold">{tF('form.fee.amount')}</span>
+                    <span className="text-accent-light dark:text-accent font-semibold">{tF('form.fee.amount')}</span>
                     {' '}{tF('form.fee.methods')}
                 </p>
             </motion.div>
@@ -249,7 +249,7 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
                 className={[
                     'w-full py-3.5 rounded font-mono text-[12px] tracking-widest uppercase transition-all duration-200',
                     status === 'sending'
-                        ? 'bg-white/5 text-white/20 cursor-not-allowed'
+                        ? 'bg-black/4 dark:bg-white/5 text-black/35 dark:text-white/20 cursor-not-allowed'
                         : 'bg-accent text-black hover:bg-accent/90 active:scale-[0.99]',
                 ].join(' ')}
             >
@@ -257,7 +257,7 @@ const RegistrationForm = ({ formation }: { formation: Formation }) => {
             </button>
 
             {status === 'error' && (
-                <p className="font-mono text-[11px] text-red-400 text-center">
+                <p className="font-mono text-[11px] text-red-600 dark:text-red-400 text-center">
                     {tF('form.error')}
                 </p>
             )}

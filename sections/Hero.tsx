@@ -52,7 +52,7 @@ function WordCycler() {
         animate={{ y: '0%' }}
         exit={{ y: '-110%' }}
         transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-        className="inline-block text-accent"
+        className="inline-block text-accent-light dark:text-accent"
       >
         {words[i]}
       </motion.span>
@@ -76,7 +76,7 @@ export default function Hero() {
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, delay: D }}
-        className="flex items-center gap-3 mb-8 font-mono text-[11px] text-accent tracking-[0.14em] uppercase"
+        className="flex items-center gap-3 mb-8 font-mono text-[11px] text-accent-light dark:text-accent tracking-[0.14em] uppercase"
       >
         <motion.span
           initial={{ scaleX: 0 }}
@@ -110,7 +110,7 @@ export default function Hero() {
           <Slot delay={D + 0.32}>{t('titleLine3_3')}{" "}
             <span
               className="inline-block"
-              style={{ WebkitTextStroke: '0.25px rgba(255,255,255)', color: 'transparent' }}
+              style={{ WebkitTextStroke: '0.25px currentColor', color: 'transparent' }}
             > {t('titleLine3_4')}</span>
           </Slot>
         </div>
@@ -122,7 +122,7 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: D + 0.6 }}
         style={{ whiteSpace: 'pre-line' }}
-        className="font-mono text-[13px] text-white/45 leading-[1.9] max-w-3xl mb-12"
+        className="font-mono text-[13px] text-black/60 dark:text-white/45 leading-[1.9] max-w-3xl mb-12"
       >
         {t('subtitle')}
       </motion.p>
@@ -148,7 +148,7 @@ export default function Hero() {
           href="#instructeur"
           onClick={e => { e.preventDefault(); document.querySelector('#instructeur')?.scrollIntoView({ behavior: 'smooth' }) }}
           whileHover={{ x: 4 }}
-          className="font-mono text-[12px] text-white/35 tracking-wider flex items-center gap-2 hover:text-white/60 transition-colors"
+          className="font-mono text-[12px] text-black/50 dark:text-white/35 tracking-wider flex items-center gap-2 hover:text-black/70 dark:hover:text-white/60 transition-colors"
         >
           <span className="w-4 h-px bg-current" /> {t('ctaWho')}
         </motion.a>
@@ -159,8 +159,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: D + 1.0 }}
-        className="flex gap-12 pt-8 flex-wrap"
-        style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
+        className="flex gap-12 pt-8 flex-wrap border-t border-black/8 dark:border-white/6"
       >
         {[
           { v: formations, s: '+', l: t('stats.courses') },
@@ -168,10 +167,10 @@ export default function Hero() {
           { v: 30, s: '', l: t('stats.learners') },
         ].map((st, i) => (
           <div key={i}>
-            <div className="font-display text-[36px] font-extrabold text-ink leading-none">
-              {st.v}<span className="text-accent text-[28px]">{st.s}</span>
+            <div className="font-display text-[36px] font-extrabold text-ink-light dark:text-ink leading-none">
+              {st.v}<span className="text-accent-light dark:text-accent text-[28px]">{st.s}</span>
             </div>
-            <div className="font-mono text-[10px] text-white/30 mt-1.5 tracking-[0.06em]">
+            <div className="font-mono text-[10px] text-black/45 dark:text-white/30 mt-1.5 tracking-[0.06em]">
               {st.l}
             </div>
           </div>
@@ -196,19 +195,19 @@ export default function Hero() {
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(to right, #00193a 0%, #00193a 22%, rgba(0,25,58,0.45) 42%, rgba(0,25,58,0.12) 65%, transparent 100%)',
+            background: 'linear-gradient(to right, rgb(var(--fade-rgb)) 0%, rgb(var(--fade-rgb)) 22%, rgb(var(--fade-rgb) / 0.45) 42%, rgb(var(--fade-rgb) / 0.12) 65%, transparent 100%)',
           }}
         />
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(to bottom, #00193a 0%, #00193a 10%, rgba(0,25,58,0.45) 23%, rgba(0,25,58,0.12) 40%, transparent 100%)',
+            background: 'linear-gradient(to bottom, rgb(var(--fade-rgb)) 0%, rgb(var(--fade-rgb)) 10%, rgb(var(--fade-rgb) / 0.45) 23%, rgb(var(--fade-rgb) / 0.12) 40%, transparent 100%)',
           }}
         />
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(to top, #00193a 0%, #00193a 10%, rgba(0,25,58,0.45) 33%, rgba(0,25,58,0.12) 50%, transparent 100%)',
+            background: 'linear-gradient(to top, rgb(var(--fade-rgb)) 0%, rgb(var(--fade-rgb)) 10%, rgb(var(--fade-rgb) / 0.45) 33%, rgb(var(--fade-rgb) / 0.12) 50%, transparent 100%)',
           }}
         />
 
@@ -216,14 +215,14 @@ export default function Hero() {
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(to right, rgba(0,25,58,0.4) 0%, rgba(0,25,58,0.1) 30%, transparent 60%)',
+            background: 'linear-gradient(to right, rgb(var(--fade-rgb) / 0.4) 0%, rgb(var(--fade-rgb) / 0.1) 30%, transparent 60%)',
           }}
         />
         {/* Layer 3 — top and bottom vignette for containment */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(to bottom, #00193a 0%, transparent 12%, transparent 88%, #00193a 100%)',
+            background: 'linear-gradient(to bottom, rgb(var(--fade-rgb)) 0%, transparent 12%, transparent 88%, rgb(var(--fade-rgb)) 100%)',
           }}
         />
       </div>

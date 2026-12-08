@@ -69,15 +69,15 @@ const Tooltip = ({
                         transition={{ duration: 0.16, ease: [0.25, 0.46, 0.45, 0.94] }}
                         className={[
                             'pointer-events-none absolute z-50 whitespace-nowrap',
-                            'bg-surface2 border border-white/10 text-ink',
-                            'font-mono text-[10px] tracking-wide px-2.5 py-1.5 rounded-px shadow-lg shadow-black/40',
+                            'bg-surface2-light dark:bg-surface2 border border-black/12 dark:border-white/10 text-ink-light dark:text-ink',
+                            'font-mono text-[10px] tracking-wide px-2.5 py-1.5 rounded-px shadow-lg shadow-black/10 dark:shadow-black/40',
                             SIDE_POSITION[side],
                         ].join(' ')}
                     >
                         {label}
                         <span
                             className={[
-                                'absolute w-1.5 h-1.5 bg-surface2 border-white/10 rotate-45',
+                                'absolute w-1.5 h-1.5 bg-surface2-light dark:bg-surface2 border-black/12 dark:border-white/10 rotate-45',
                                 side === 'top' && 'top-full left-1/2 -translate-x-1/2 -mt-[3px] border-r border-b',
                                 side === 'bottom' && 'bottom-full left-1/2 -translate-x-1/2 -mb-[3px] border-l border-t',
                                 side === 'left' && 'left-full top-1/2 -translate-y-1/2 -ml-[3px] border-t border-r',

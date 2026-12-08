@@ -69,7 +69,7 @@ export default function Nav() {
         className={[
           'fixed top-0 inset-x-0 z-100 transition-all duration-300',
           scrolled
-            ? 'border-b border-white/6 bg-bg/90 backdrop-blur-xl'
+            ? 'border-b border-black/8 dark:border-white/6 bg-bg-light/90 dark:bg-bg/90 backdrop-blur-xl'
             : 'border-b border-transparent',
         ].join(' ')}
       >
@@ -82,7 +82,7 @@ export default function Nav() {
           {/* Right side */}
           <div className="flex items-center gap-3">
             {/* Desktop links */}
-            <div className="hidden md:flex items-center gap-1 border border-white/10 bg-white/5 backdrop-blur-xl shadow-lg shadow-black/20">
+            <div className="hidden md:flex items-center gap-1 border border-black/12 dark:border-white/10 bg-black/4 dark:bg-white/5 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/20">
               {NAV_LINKS.map((link: NavLink) => (
                 <div key={link.label} className="relative"
                   onMouseEnter={() => link.sub && openDropdown(link.label)}
@@ -91,7 +91,7 @@ export default function Nav() {
                   <a
                     href={link.href}
                     onClick={go(link.href)}
-                    className="group relative flex items-center gap-1.5 px-3 py-2 rounded-px font-mono text-[11px] text-white/40 tracking-wider hover:text-ink transition-colors duration-200"
+                    className="group relative flex items-center gap-1.5 px-3 py-2 rounded-px font-mono text-[11px] text-black/55 dark:text-white/40 tracking-wider hover:text-ink-light dark:hover:text-ink transition-colors duration-200"
                   >
                     {labelKeys[link.label] ? t(labelKeys[link.label]) : link.label}
                     {link.sub && (

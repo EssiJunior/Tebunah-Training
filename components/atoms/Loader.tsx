@@ -23,7 +23,7 @@ export default function Loader() {
       {visible && (
         <motion.div
           exit={{ opacity: 0, transition: { duration: 0.6, ease: [0.76,0,0.24,1] } }}
-          className="fixed inset-0 bg-bg z-9995 flex flex-col items-center justify-center gap-4"
+          className="fixed inset-0 bg-bg-light dark:bg-bg z-9995 flex flex-col items-center justify-center gap-4"
         >
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -33,7 +33,7 @@ export default function Loader() {
           </motion.p>
 
           <div className="relative w-64">
-            <div className="h-px bg-white/5 w-full" />
+            <div className="h-px bg-black/4 dark:bg-white/5 w-full" />
             <div
               className="absolute top-0 left-0 h-px bg-accent shadow-[0_0_8px_rgba(255,210,45,0.6)] transition-[width] duration-75 linear"
               style={{ width: `${pct}%` }}
@@ -44,7 +44,7 @@ export default function Loader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="font-display text-[11px] text-white/20 tracking-wide"
+            className="font-display text-[11px] text-black/35 dark:text-white/20 tracking-wide"
           >
             {pct}%
           </motion.span>

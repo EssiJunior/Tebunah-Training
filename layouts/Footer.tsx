@@ -23,7 +23,7 @@ export default function Footer() {
     <>
       {/* CTA */}
       <section id="contact" ref={ref}
-        className={`px-10 py-30 border-t border-white/6 text-center relative overflow-hidden ${actualPage === '/en' || actualPage === '/fr' ? 'block' : 'hidden'}`}>
+        className={`px-10 py-30 border-t border-black/8 dark:border-white/6 text-center relative overflow-hidden ${actualPage === '/en' || actualPage === '/fr' ? 'block' : 'hidden'}`}>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-150 h-75 rounded-full"
             style={{ background: 'radial-gradient(ellipse, rgba(255,210,45,0.1) 0%, transparent 70%)' }} />
@@ -32,7 +32,7 @@ export default function Footer() {
         <motion.p
           initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="font-mono text-[11px] text-accent tracking-[0.14em] uppercase flex items-center justify-center gap-3 mb-6"
+          className="font-mono text-[11px] text-accent-light dark:text-accent tracking-[0.14em] uppercase flex items-center justify-center gap-3 mb-6"
         >
           <span className="w-8 h-px bg-accent" /> {t('readyToStart')} <span className="w-8 h-px bg-accent" />
         </motion.p>
@@ -61,7 +61,7 @@ export default function Footer() {
               whileTap={{ scale: 0.97 }}
               className={`${contact.platform === 'WhatsApp'
                 && "bg-[rgba(200,242,58)]!"} ${contact.platform === 'Contact'
-                && "bg-[rgba(255,210,45)]!"} ${(contact.platform == "WhatsApp" || contact.platform == "Contact") ? 'font-mono text-[13px] font-medium  text-bg px-10 py-4 rounded-px tracking-[0.08em] uppercase inline-flex items-center gap-3' : 'font-mono text-[13px] text-white/40 px-10 py-4 rounded-px border border-white/12 tracking-[0.08em] uppercase transition-all duration-200'}`
+                && "bg-[rgba(255,210,45)]!"} ${(contact.platform == "WhatsApp" || contact.platform == "Contact") ? 'font-mono text-[13px] font-medium  text-bg px-10 py-4 rounded-px tracking-[0.08em] uppercase inline-flex items-center gap-3' : 'font-mono text-[13px] text-black/55 dark:text-white/40 px-10 py-4 rounded-px border border-black/15 dark:border-white/12 tracking-[0.08em] uppercase transition-all duration-200'}`
               }
             >
               {contact.platform} {contact.platform === 'WhatsApp' || contact.platform === 'Contact' ? <span>→</span> : null}
@@ -72,22 +72,22 @@ export default function Footer() {
         <motion.p
           initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="font-mono text-[11px] text-white/20 mt-6"
+          className="font-mono text-[11px] text-black/35 dark:text-white/20 mt-6"
         >
           {t('responseTime')} · {t('location')}
         </motion.p>
       </section>
 
       {/* Footer bar */}
-      <footer className="px-10 py-6 border-t border-white/6 flex items-center justify-between flex-wrap gap-x-4 gap-y-1">
+      <footer className="px-10 py-6 border-t border-black/8 dark:border-white/6 flex items-center justify-between flex-wrap gap-x-4 gap-y-1">
         <div className="flex items-center ">
           <Logo id="hero" handleClick={go("#hero")} />
-          <span className="text-[11px] text-white/90 -ml-1">© 2026</span>
+          <span className="text-[11px] text-black/85 dark:text-white/90 -ml-1">© 2026</span>
         </div>
         <div className="flex gap-6">
           {['#formations', '#instructeur', '#faq', '#contact'].map(href => (
             <a key={href} href={href} onClick={scroll(href)}
-              className="font-mono text-[11px] text-white/25 tracking-wider hover:text-ink transition-colors duration-200">
+              className="font-mono text-[11px] text-black/40 dark:text-white/25 tracking-wider hover:text-ink-light dark:hover:text-ink transition-colors duration-200">
               {href}
             </a>
           ))}

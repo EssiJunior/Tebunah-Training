@@ -34,7 +34,7 @@ export default function ToggleLanguages() {
 
     return (
         <div
-            className="relative flex items-center border border-white/10 bg-white/5 backdrop-blur-xl shadow-lg shadow-black/20 overflow-hidden"
+            className="relative flex items-center border border-black/12 dark:border-white/10 bg-black/4 dark:bg-white/5 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/20 overflow-hidden"
             aria-label="Language switcher"
         >
             {/* Sliding pill indicator */}
@@ -42,7 +42,7 @@ export default function ToggleLanguages() {
                 <motion.span
                     key={locale}
                     layoutId="lang-pill"
-                    className="absolute inset-y-0 w-1/2 bg-white/8 border border-white/10"
+                    className="absolute inset-y-0 w-1/2 bg-black/6 dark:bg-white/8 border border-black/12 dark:border-white/10"
                     style={{ left: locale === 'fr' ? '0%' : '50%' }}
                     transition={{ type: 'spring', stiffness: 380, damping: 34, mass: 0.6 }}
                 />
@@ -59,10 +59,10 @@ export default function ToggleLanguages() {
                         aria-pressed={isActive}
                         className={[
                             'relative z-10 px-3 py-2 font-mono text-[11px] tracking-wider transition-colors duration-200',
-                            'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/60',
+                            'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-light/60 dark:focus-visible:ring-accent/60',
                             isActive
-                                ? 'text-ink'
-                                : 'text-white/40 hover:text-white/70',
+                                ? 'text-ink-light dark:text-ink'
+                                : 'text-black/55 dark:text-white/40 hover:text-black/75 dark:hover:text-white/70',
                             isPending ? 'opacity-50 cursor-wait' : 'cursor-pointer',
                         ].join(' ')}
                     >
