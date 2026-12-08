@@ -24,8 +24,6 @@ import { registrationsActionsAtom, registrationsAtom } from '@/store/data/regist
 import { authUserAtom } from '@/store/auth/userAtoms'
 
 export default function AdminDashboardPage() {
-
-
   const dispatchStudents = useSetAtom(studentsActionsAtom)
   const students = useAtomValue(studentsAtom)
   const [isLoadingStudents, setIsLoadingStudents] = useState(false)
